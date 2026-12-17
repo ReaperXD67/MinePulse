@@ -11,6 +11,10 @@
 
 **A two-sided Minecraft marketplace where rewards are backed by verified server playtime—not browser trust.**
 
+### [Open the demo (backup link) →](https://karixmc.vercel.app)
+
+The main site, [karixmc.pl](https://karixmc.pl), is offline for now. The backup runs on sample data with no Minecraft server behind it, and visitors cannot change anything. To look inside an account, sign in as the player `player@minepulse.local` with `player123`, or as the server owner `owner@minepulse.local` with `owner123`.
+
 > [!IMPORTANT]
 > Production deployment, PostgreSQL migration, backup, monitoring, and rollback instructions are in [PRODUCTION_RUNBOOK.md](./PRODUCTION_RUNBOOK.md).
 > The three real first-party creator demo worlds, their honest-labeling rules, operations, backup coverage, and launch gate are documented in [SHOWCASE_RUNBOOK.md](./SHOWCASE_RUNBOOK.md).
@@ -29,11 +33,11 @@ Account email uses the pinned Nodemailer 10.1.4 runtime dependency; [security no
 
 ## Production Deployment
 
-- **Live website:** [https://karixmc.pl](https://karixmc.pl)
-- **Create an account:** [https://karixmc.pl/signup](https://karixmc.pl/signup)
-- **Plugin download and setup:** [https://karixmc.pl/plugin](https://karixmc.pl/plugin)
+- **Main site:** [https://karixmc.pl](https://karixmc.pl), offline for now
+- **Backup link:** [https://karixmc.vercel.app](https://karixmc.vercel.app). It runs the same code on Vercel and Neon. Setting `NEXT_PUBLIC_SAMPLE_SITE="true"` at build time makes it read-only and labels the seeded worlds as samples.
+- **Plugin download and setup:** [https://karixmc.vercel.app/plugin](https://karixmc.vercel.app/plugin)
 
-The public site runs on two loopback-only application replicas behind Nginx HTTPS, with PostgreSQL, Redis, encrypted recurring backups, and provider plus host-level traffic protection. Ports 3000 and 3001 are internal only; browsers and plugins must use the normal HTTPS URL without a port or `/api` suffix. A Paper server can run on another host, so the website/API address and Minecraft join address remain separate.
+The main site runs on two loopback-only application replicas behind Nginx HTTPS, with PostgreSQL, Redis, encrypted recurring backups, and provider plus host-level traffic protection. Ports 3000 and 3001 are internal only; browsers and plugins must use the normal HTTPS URL without a port or `/api` suffix. A Paper server can run on another host, so the website/API address and Minecraft join address remain separate.
 
 Deployment, recovery, monitoring, and rollback procedures are in [PRODUCTION_RUNBOOK.md](./PRODUCTION_RUNBOOK.md).
 
@@ -52,7 +56,7 @@ Reward rates support half-point steps such as `1`, `1.5`, `2`, `2.5`, and `3` po
 
 ## Beta Manual Orders
 
-The beta uses manual EUR bank transfers. The public website shows the active database-managed packages in euros, plus beneficiary `Damian Stoklosa`, IBAN `NL45 REVO 1944 8203 88`, and description format `<KarixMC username or account email> <package code>`. Changing the displayed currency to EUR does not rewrite package quantities or prices in the database.
+The beta uses manual EUR bank transfers. The public website shows the active database-managed packages in euros, plus the beneficiary and IBAN from `MANUAL_PAYMENT_BENEFICIARY` and `MANUAL_PAYMENT_IBAN`, and description format `<KarixMC username or account email> <package code>`. Changing the displayed currency to EUR does not rewrite package quantities or prices in the database. Orders stay closed while either setting is empty.
 
 Customers send one exact active-package amount per transfer. Staff grant campaign credits or 14-day premium placement manually from the administrator account only after seeing the settled transfer in the beneficiary bank account. Screenshots and Discord messages are not proof of payment.
 

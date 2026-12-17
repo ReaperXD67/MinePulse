@@ -46,7 +46,7 @@
     "test:account-email-transport": "tsx scripts/account-email-transport-audit.ts",
     "test:security-boundaries": "tsx scripts/security-boundary-audit.ts",
     "test:premium-order": "tsx scripts/premium-order-audit.ts",
-    "test:manual-order": "tsx scripts/manual-order-audit.ts",
+    "test:manual-order": "cross-env MANUAL_PAYMENT_BENEFICIARY=Example MANUAL_PAYMENT_IBAN=NL91ABNA0417164300 tsx scripts/manual-order-audit.ts",
     "test:search-presence": "tsx scripts/search-presence-audit.ts",
     "test:search-presence-ui": "tsx scripts/search-presence-ui-audit.ts",
     "test:account-ban": "tsx scripts/account-ban-audit.ts"

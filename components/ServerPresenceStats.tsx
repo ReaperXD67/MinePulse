@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Gamepad2, RadioTower, Users, Zap } from "lucide-react";
+import { SAMPLE_SITE } from "@/lib/sample-site";
 import type { ServerPresence } from "@/lib/server-presence";
 import { BRIDGE_ONLINE_WINDOW_MS } from "@/lib/server-liveness";
 import styles from "./ServerPresenceStats.module.css";
@@ -33,7 +34,7 @@ export function ServerPresenceStats({ presence, compact = false }: { presence: S
     <section className={`${styles.presence} ${compact ? styles.compact : ""}`} aria-label="Players on this server">
       <div className={styles.heading}>
         <strong>{compact ? "Players in this world" : "Players on this server"}</strong>
-        <span className={live ? styles.live : styles.offline}><i aria-hidden="true" />{live ? "Live" : "Awaiting update"}</span>
+        <span className={live ? styles.live : styles.offline}><i aria-hidden="true" />{live ? "Live" : SAMPLE_SITE ? "Not connected" : "Awaiting update"}</span>
       </div>
       <dl className={styles.metrics}>
         {metrics.map(({ label, value, Icon, help }) => (
@@ -45,7 +46,7 @@ export function ServerPresenceStats({ presence, compact = false }: { presence: S
         ))}
       </dl>
       <p className={styles.note}>
-        {!live ? "Live counts are unavailable until the next server update." : presence.onlineSource === "linked" ? "This bridge reports linked players. Update it to include everyone online." : "Updates automatically. Playing and earning use a 2-minute activity window."}
+        {!live ? SAMPLE_SITE ? "Live counts need a Minecraft server, and this demo has none." : "Live counts are unavailable until the next server update." : presence.onlineSource === "linked" ? "This bridge reports linked players. Update it to include everyone online." : "Updates automatically. Playing and earning use a 2-minute activity window."}
       </p>
       {!compact ? <p className={styles.definition}>Registered here counts unique KarixMC accounts that have played on this server, not every website member or Minecraft login.</p> : null}
     </section>

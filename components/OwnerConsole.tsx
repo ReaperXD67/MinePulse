@@ -7,6 +7,7 @@ import { ProtectionPolicyFields, protectionPolicyPayload } from "@/components/Pr
 import Link from "next/link";
 import { copyText } from "@/lib/copy-text";
 import { ManualPaymentPanel } from "@/components/ManualPaymentPanel";
+import type { BankDetails } from "@/lib/manual-orders";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Activity,
@@ -96,6 +97,7 @@ export function OwnerConsole({
   appBaseUrl,
   discordUrl,
   accountIdentifier,
+  bank,
   campaignPackages,
   premiumTiers
 }: {
@@ -103,6 +105,7 @@ export function OwnerConsole({
   appBaseUrl: string;
   discordUrl: string;
   accountIdentifier: string;
+  bank: BankDetails | null;
   campaignPackages: Array<{ id: string; code: string; label: string; points: number; priceCents: number }>;
   premiumTiers: Array<{ id: string; code: string; name: string; priceCents: number; durationDays: number }>;
 }) {
@@ -581,7 +584,7 @@ export function OwnerConsole({
             <div className="management-side-stack">
               <section className="subpanel">
                 <div className="panel-header compact-heading"><div><p className="eyebrow"><Coins size={14} /> Campaign</p><h4>Beta purchase and balance</h4></div><span className="status-pill">Admin managed</span></div>
-                <ManualPaymentPanel accountIdentifier={accountIdentifier} campaignPackages={campaignPackages} premiumTiers={premiumTiers} discordUrl={discordUrl} compact />
+                <ManualPaymentPanel bank={bank} accountIdentifier={accountIdentifier} campaignPackages={campaignPackages} premiumTiers={premiumTiers} discordUrl={discordUrl} compact />
                 <div className="integrity-grid campaign-access-grid">
                   <div><span>Campaign pool</span><strong>{points(server.pointPool)} credits</strong></div>
                   <div><span>Visibility</span><strong>{activePremiumPlan(server.premiumPlan as "NONE" | "GOLD" | "DIAMOND", server.premiumUntil) === "NONE" ? "Standard" : server.premiumPlan}</strong></div>

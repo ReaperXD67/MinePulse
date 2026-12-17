@@ -6,6 +6,7 @@ import { useState } from "react";
 import { ArrowUpRight, Coins, Crown, Gem, Heart, MessageSquare, RadioTower, ShieldCheck, Star, Zap } from "lucide-react";
 import { compact, daysLeft, points } from "@/lib/format";
 import { rewardRateVisualTier } from "@/lib/reward-rate";
+import { SAMPLE_SITE } from "@/lib/sample-site";
 import { serverJoinAddress } from "@/lib/server-address";
 import { ServerPresenceStats } from "@/components/ServerPresenceStats";
 import type { ServerPresence } from "@/lib/server-presence";
@@ -70,7 +71,7 @@ export function ServerCard({ server }: { server: MarketplaceServer }) {
       <Link className="server-card-image" href={`/servers/${server.slug}`} style={{ "--image": `url(${server.bannerImage})` } as React.CSSProperties} aria-label={`View ${server.name}`}>
         <div className="card-signal-row">
           <span className={`status-pill trust-${server.trustStatus.toLowerCase()}`}><ShieldCheck size={12} /> {server.trustStatus}</span>
-          <span className={`status-pill bridge-${server.bridgeState}`}><RadioTower size={12} /> {server.bridgeState}</span>
+          <span className={`status-pill ${SAMPLE_SITE ? "official-showcase-pill" : `bridge-${server.bridgeState}`}`}><RadioTower size={12} /> {SAMPLE_SITE ? "sample" : server.bridgeState}</span>
           {server.isOfficialShowcase ? <span className="status-pill official-showcase-pill"><ShieldCheck size={12} /> Official demo</span> : null}
         </div>
         {premiumClass ? (

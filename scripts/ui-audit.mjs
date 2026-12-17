@@ -5,6 +5,9 @@ const baseUrl = process.env.AUDIT_BASE_URL || "http://localhost:3001";
 const outputDir = ".screenshots";
 const routes = ["/", "/plugin", "/privacy", "/login", "/signup", "/servers/skyforge-economy"];
 const errors = [];
+const paymentsOpen = Boolean(process.env.MANUAL_PAYMENT_IBAN);
+const paymentHeading = paymentsOpen ? "Beta bank transfer" : "Sample prices";
+const paymentText = paymentsOpen ? process.env.MANUAL_PAYMENT_IBAN : "Orders are closed on this site.";
 
 await fs.mkdir(outputDir, { recursive: true });
 const browser = await chromium.launch({ headless: true });
@@ -43,11 +46,11 @@ async function auditViewport(name, viewport) {
   }
 
   await page.goto(baseUrl, { waitUntil: "networkidle" });
-  if (!(await page.getByText("Beta bank transfer", { exact: true }).first().isVisible())) {
+  if (!(await page.getByText(paymentHeading, { exact: true }).first().isVisible())) {
     errors.push(`${name}: beta bank-transfer panel is not visible`);
   }
-  if (!(await page.getByText("NL45 REVO 1944 8203 88", { exact: true }).first().isVisible())) {
-    errors.push(`${name}: beneficiary IBAN is not visible`);
+  if (!(await page.getByText(paymentText, { exact: true }).first().isVisible())) {
+    errors.push(`${name}: IBAN, or the closed-orders notice, is not visible`);
   }
   const displayedPrices = await page.locator(".manual-offer small").allTextContents();
   if (!displayedPrices.length || !displayedPrices.every((price) => price.trim().startsWith("€"))) {
@@ -133,11 +136,11 @@ if (!loginResponse.ok()) {
   if (!(await ownerPage.getByText("Current device", { exact: true }).count())) {
     errors.push("owner account: current authenticated device is not identified");
   }
-  if (!(await ownerPage.getByText("Beta bank transfer", { exact: true }).first().isVisible())) {
+  if (!(await ownerPage.getByText(paymentHeading, { exact: true }).first().isVisible())) {
     errors.push("owner account: manual beta purchase instructions are not visible");
   }
-  if (!(await ownerPage.getByText("NL45 REVO 1944 8203 88", { exact: true }).first().isVisible())) {
-    errors.push("owner account: beneficiary IBAN is not visible");
+  if (!(await ownerPage.getByText(paymentText, { exact: true }).first().isVisible())) {
+    errors.push("owner account: IBAN, or the closed-orders notice, is not visible");
   }
   if (await ownerPage.getByText("Crypto funding", { exact: true }).count()) {
     errors.push("owner account: removed crypto funding UI is still visible");

@@ -49,8 +49,8 @@ Do not send production passwords or private keys in chat or commit them to Git.
 
 ### Beta bank-transfer catalogue
 
-- Beneficiary: `Damian Stoklosa`
-- IBAN: `NL45 REVO 1944 8203 88`
+- Beneficiary: `MANUAL_PAYMENT_BENEFICIARY`
+- IBAN: `MANUAL_PAYMENT_IBAN`
 - Currency: EUR
 - Customer description: `<KarixMC username or account email> <package code shown on the website>`
 - Example: `Karixai GOLD`

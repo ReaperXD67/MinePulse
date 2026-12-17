@@ -1,7 +1,14 @@
+export type BankDetails = { beneficiary: string; iban: string };
+
+// Bank details belong to a deployment's settings, not to this repository. Call this on
+// the server and pass the result down. Orders stay closed until both values are set.
+export function bankDetails(): BankDetails | null {
+  const beneficiary = process.env.MANUAL_PAYMENT_BENEFICIARY?.trim() || "";
+  const iban = process.env.MANUAL_PAYMENT_IBAN?.trim() || "";
+  return beneficiary && iban ? { beneficiary, iban } : null;
+}
+
 export const BETA_MANUAL_PAYMENT = {
-  beneficiary: "Damian Stoklosa",
-  iban: "NL45REVO1944820388",
-  ibanDisplay: "NL45 REVO 1944 8203 88",
   currency: "EUR",
   descriptionFormat: "<KarixMC username or account email> <package code>",
   descriptionExample: "Karixai GOLD"
