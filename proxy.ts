@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
+import { SAMPLE_SITE, SAMPLE_SITE_ACTIONS } from "@/lib/sample-site";
 
 const UNSAFE_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
@@ -35,6 +36,10 @@ function crossSiteMutation(request: NextRequest) {
   } catch {
     return true;
   }
+}
+
+function blockedOnSampleSite(request: NextRequest) {
+  return SAMPLE_SITE && UNSAFE_METHODS.has(request.method) && !SAMPLE_SITE_ACTIONS.has(request.nextUrl.pathname);
 }
 
 function declaredBodyTooLarge(request: NextRequest) {
@@ -78,6 +83,9 @@ export function proxy(request: NextRequest) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const policy = contentSecurityPolicy(nonce);
 
+  if (blockedOnSampleSite(request)) {
+    return securedJson("This demo is read-only, so nothing was changed.", 403, policy);
+  }
   if (crossSiteMutation(request)) {
     return securedJson("Cross-site request blocked", 403, policy);
   }
@@ -95,6 +103,8 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    // Always check API requests, including ones that claim to be a prefetch.
+    "/api/:path*",
     {
       source: "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
       missing: [

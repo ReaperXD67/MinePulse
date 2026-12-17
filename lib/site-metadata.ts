@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-export const SITE_ORIGIN = "https://karixmc.pl";
+const deployedUrl = process.env.APP_BASE_URL;
+export const SITE_ORIGIN = deployedUrl?.startsWith("https://") ? new URL(deployedUrl).origin : "https://karixmc.pl";
 export const SITE_TITLE = "KarixMC | Minecraft server directory & demos";
 export const SITE_DESCRIPTION = "Explore Minecraft servers and labelled demo worlds, find the plugin setup guide, and share first-session feedback with the KarixMC community.";
 

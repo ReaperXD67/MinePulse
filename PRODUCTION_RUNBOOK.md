@@ -49,8 +49,8 @@ Do not send production passwords or private keys in chat or commit them to Git.
 
 ### Beta bank-transfer catalogue
 
-- Beneficiary: `[removed]`
-- IBAN: `[removed]`
+- Beneficiary: `MANUAL_PAYMENT_BENEFICIARY`
+- IBAN: `MANUAL_PAYMENT_IBAN`
 - Currency: EUR
 - Customer description: `<KarixMC username or account email> <package code shown on the website>`
 - Example: `Karixai GOLD`

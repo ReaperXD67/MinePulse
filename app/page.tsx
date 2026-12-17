@@ -10,9 +10,11 @@ import { currentUser } from "@/lib/auth";
 import { FIRST_POSITION_CHANCES, orderDirectory } from "@/lib/directory-order";
 import { DEFAULT_DIRECTORY_SEED, DIRECTORY_SEED_COOKIE } from "@/lib/directory-seed";
 import { minutesLabel, money, points } from "@/lib/format";
+import { bankDetails } from "@/lib/manual-orders";
 import { getMarketplaceSnapshot } from "@/lib/marketplace-snapshot";
 import { prisma } from "@/lib/prisma";
 import { createSeededRandom } from "@/lib/random";
+import { SAMPLE_SITE } from "@/lib/sample-site";
 import { publicPageMetadata, SITE_DESCRIPTION, SITE_TITLE, structuredDataJson, websiteStructuredData } from "@/lib/site-metadata";
 
 export const dynamic = "force-dynamic";
@@ -164,12 +166,12 @@ export default async function MarketplacePage({
       </section>
 
       <section className="container" id="servers">
-        <MarketplaceLiveSync />
+        {SAMPLE_SITE ? null : <MarketplaceLiveSync />}
         <div className="section-bar">
           <div>
-            <p className="eyebrow"><RadioTower size={14} /> Live directory</p>
-            <h2>Worlds transmitting now</h2>
-            <p>{favoritesOnly ? "Your saved worlds, ready for another session." : "Funded worlds and their live reward stores."}</p>
+            <p className="eyebrow"><RadioTower size={14} /> {SAMPLE_SITE ? "Sample directory" : "Live directory"}</p>
+            <h2>{SAMPLE_SITE ? "Sample worlds" : "Worlds transmitting now"}</h2>
+            <p>{favoritesOnly ? "Your saved worlds, ready for another session." : SAMPLE_SITE ? "How funded worlds and their reward stores look to a player." : "Funded worlds and their live reward stores."}</p>
           </div>
           <DirectoryShuffleButton />
         </div>
@@ -277,7 +279,7 @@ export default async function MarketplacePage({
               <p>Members fund campaign credits with real money, then choose how quickly verified players earn them.</p>
             </div>
           </div>
-          <ManualPaymentPanel campaignPackages={pointPackages} premiumTiers={premiumTiers} discordUrl={discordUrl} />
+          <ManualPaymentPanel bank={bankDetails()} campaignPackages={pointPackages} premiumTiers={premiumTiers} discordUrl={discordUrl} />
         </div>
 
         <div className="panel">

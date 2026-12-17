@@ -3,6 +3,7 @@
 import type { MouseEvent, ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { SAMPLE_SITE } from "@/lib/sample-site";
 
 export function TopbarShell({ account, children }: { account: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -33,7 +34,7 @@ export function TopbarShell({ account, children }: { account: ReactNode; childre
         <span className="launcher-core" aria-hidden="true">
           {Array.from({ length: 9 }, (_, index) => <i key={index} />)}
         </span>
-        <span className="launcher-copy"><strong>KarixMC</strong><small><i className="live-pip" /> {open ? "Close navigator" : "Network live"}</small></span>
+        <span className="launcher-copy"><strong>KarixMC</strong><small><i className="live-pip" /> {open ? "Close navigator" : SAMPLE_SITE ? "Sample data" : "Network live"}</small></span>
         {open ? <X size={19} /> : <Menu size={19} />}
       </button>
 
@@ -42,7 +43,7 @@ export function TopbarShell({ account, children }: { account: ReactNode; childre
 
       <section id="world-navigator" className="world-navigator" aria-hidden={!open} onClick={closeFromLink}>
         <div className="navigator-frame">
-          <div className="navigator-kicker"><span>KX // REWARD NETWORK</span><i /> <b>LIVE DIRECTORY</b></div>
+          <div className="navigator-kicker"><span>KX // REWARD NETWORK</span><i /> <b>{SAMPLE_SITE ? "SAMPLE DATA" : "LIVE DIRECTORY"}</b></div>
           <div className="navigator-title"><span>Navigator</span><h2>Move through the network.</h2></div>
           {children}
           <footer className="navigator-footer"><strong>Verified worlds. Shared rewards.</strong></footer>

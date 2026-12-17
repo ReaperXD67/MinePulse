@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { KeyRound, LogIn } from "lucide-react";
+import { SAMPLE_SITE } from "@/lib/sample-site";
 
 export function LoginForm({ nextPath = "/" }: { nextPath?: string }) {
   const router = useRouter();
@@ -84,8 +85,12 @@ export function LoginForm({ nextPath = "/" }: { nextPath?: string }) {
       <button className="solid-button" type="submit" disabled={loading}>
         <LogIn size={16} /> {loading ? "Checking..." : "Login"}
       </button>
-      <Link className="text-link" href="/forgot-password">Forgot password?</Link>
-      <Link className="ghost-button auth-switch-link" href="/signup">Create an account</Link>
+      {SAMPLE_SITE ? null : (
+        <>
+          <Link className="text-link" href="/forgot-password">Forgot password?</Link>
+          <Link className="ghost-button auth-switch-link" href="/signup">Create an account</Link>
+        </>
+      )}
 
       <p className="toast-line">{message}</p>
     </form>

@@ -1,9 +1,11 @@
 import { SignupForm } from "@/components/SignupForm";
 import { redirect } from "next/navigation";
 import { currentUser } from "@/lib/auth";
+import { SAMPLE_SITE } from "@/lib/sample-site";
 
 export default async function SignupPage() {
   if (await currentUser()) redirect("/account");
+  if (SAMPLE_SITE) redirect("/login");
 
   return (
     <main className="auth-page">

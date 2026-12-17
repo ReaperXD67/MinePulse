@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Coins, Copy, Crown, MessageCircle, ShieldCheck } from "lucide-react";
 import { copyText } from "@/lib/copy-text";
 import { money, points } from "@/lib/format";
-import { BETA_MANUAL_PAYMENT, pointPackageOrderCode } from "@/lib/manual-orders";
+import { BETA_MANUAL_PAYMENT, pointPackageOrderCode, type BankDetails } from "@/lib/manual-orders";
 
 type CampaignPackage = {
   id: string;
@@ -23,12 +23,14 @@ type PremiumTier = {
 };
 
 export function ManualPaymentPanel({
+  bank,
   campaignPackages,
   premiumTiers,
   discordUrl,
   accountIdentifier,
   compact = false
 }: {
+  bank: BankDetails | null;
   campaignPackages: CampaignPackage[];
   premiumTiers: PremiumTier[];
   discordUrl: string;
@@ -45,6 +47,41 @@ export function ManualPaymentPanel({
     setCopyMessage(copied ? `${label} copied` : `Select and copy the ${label.toLowerCase()} manually`);
   }
 
+  const offers = (
+    <div className="manual-offer-grid" aria-label="Beta purchase packages">
+      {campaignPackages.map((offer) => (
+        <div className="manual-offer" key={offer.id}>
+          <span><Coins size={13} /> {pointPackageOrderCode(offer.code, offer.points)}</span>
+          <strong>{points(offer.points)} credits</strong>
+          <small>{money(offer.priceCents)}</small>
+        </div>
+      ))}
+      {premiumTiers.map((offer) => (
+        <div className={`manual-offer premium-${offer.code.toLowerCase()}`} key={offer.id}>
+          <span><Crown size={13} /> {offer.code}</span>
+          <strong>{offer.name} / {offer.durationDays} days</strong>
+          <small>{money(offer.priceCents)}</small>
+        </div>
+      ))}
+    </div>
+  );
+
+  if (!bank) {
+    return (
+      <div className={`manual-payment-panel${compact ? " manual-payment-compact" : ""}`}>
+        <div className="manual-payment-heading">
+          <div>
+            <span className="eyebrow"><Coins size={14} /> Sample prices</span>
+            <strong>Orders are closed on this site.</strong>
+            <p>The packages show how server owners would fund rewards. Nothing here can be bought.</p>
+          </div>
+          <span className="status-pill">Closed</span>
+        </div>
+        {offers}
+      </div>
+    );
+  }
+
   return (
     <div className={`manual-payment-panel${compact ? " manual-payment-compact" : ""}`}>
       <div className="manual-payment-heading">
@@ -56,31 +93,16 @@ export function ManualPaymentPanel({
         <span className="status-pill">Manual confirmation</span>
       </div>
 
-      <div className="manual-offer-grid" aria-label="Beta purchase packages">
-        {campaignPackages.map((offer) => (
-          <div className="manual-offer" key={offer.id}>
-            <span><Coins size={13} /> {pointPackageOrderCode(offer.code, offer.points)}</span>
-            <strong>{points(offer.points)} credits</strong>
-            <small>{money(offer.priceCents)}</small>
-          </div>
-        ))}
-        {premiumTiers.map((offer) => (
-          <div className={`manual-offer premium-${offer.code.toLowerCase()}`} key={offer.id}>
-            <span><Crown size={13} /> {offer.code}</span>
-            <strong>{offer.name} / {offer.durationDays} days</strong>
-            <small>{money(offer.priceCents)}</small>
-          </div>
-        ))}
-      </div>
+      {offers}
 
       <dl className="manual-bank-details">
         <div>
           <dt>Beneficiary</dt>
-          <dd>{BETA_MANUAL_PAYMENT.beneficiary}</dd>
+          <dd>{bank.beneficiary}</dd>
         </div>
         <div>
           <dt>IBAN</dt>
-          <dd><code>{BETA_MANUAL_PAYMENT.ibanDisplay}</code><button className="icon-button" type="button" title="Copy IBAN" onClick={() => copy(BETA_MANUAL_PAYMENT.iban, "IBAN")}><Copy size={14} /></button></dd>
+          <dd><code>{bank.iban}</code><button className="icon-button" type="button" title="Copy IBAN" onClick={() => copy(bank.iban.replace(/\s/g, ""), "IBAN")}><Copy size={14} /></button></dd>
         </div>
         <div>
           <dt>Currency</dt>
