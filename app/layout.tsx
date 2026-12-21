@@ -17,6 +17,7 @@ import { TopbarShell } from "@/components/TopbarShell";
 import { currentUser } from "@/lib/auth";
 import { UserRole } from "@/lib/generated/prisma/client";
 import { points } from "@/lib/format";
+import { SAMPLE_SITE } from "@/lib/sample-site";
 import { SITE_ORIGIN } from "@/lib/site-metadata";
 
 export const metadata: Metadata = {
@@ -74,7 +75,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   <span><strong>Enter Network</strong><small>Continue with your member identity.</small></span><ArrowUpRight size={20} />
                 </Link>
               )}
-              {!user ? (
+              {!user && !SAMPLE_SITE ? (
                 <Link className="world-route route-lime" href="/signup">
                   <span className="route-index">04</span><UserRound size={25} />
                   <span><strong>Create Account</strong><small>Make a separate tester profile.</small></span><ArrowUpRight size={20} />
@@ -87,7 +88,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 </Link>
               ) : null}
               <a className="world-route route-violet" href={discordUrl} target={discordUrl.startsWith("http") ? "_blank" : undefined} rel={discordUrl.startsWith("http") ? "noreferrer" : undefined}>
-                <span className="route-index">{!user || user.role === UserRole.ADMIN ? "05" : "04"}</span><MessageCircle size={25} />
+                <span className="route-index">{(!user && !SAMPLE_SITE) || user?.role === UserRole.ADMIN ? "05" : "04"}</span><MessageCircle size={25} />
                 <span><strong>Official Discord</strong><small>Setup help, releases, and community support.</small></span><ArrowUpRight size={20} />
               </a>
             </nav>
@@ -107,6 +108,14 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
               <small>&copy; {new Date().getUTCFullYear()} KarixMC</small>
             </div>
           </footer>
+          {SAMPLE_SITE ? (
+            <p className="sample-site-note" role="note">
+              <strong>Demo with sample data.</strong>{" "}
+              {user
+                ? "No Minecraft server is connected, and nothing you change is saved."
+                : <>No Minecraft server is connected. To look inside a member account, <Link href="/login">sign in</Link> with player@minepulse.local and player123.</>}
+            </p>
+          ) : null}
         </div>
       </body>
     </html>

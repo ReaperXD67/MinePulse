@@ -8229,3 +8229,22 @@ button.icon-stat-button:hover {
     width: 18px;
   }
 }
+
+.sample-site-note {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: #0c1114;
+  color: #e6edf0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.sample-site-note a {
+  color: #a8ff60;
+  text-decoration: underline;
+}

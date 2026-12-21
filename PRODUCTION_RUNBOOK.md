@@ -31,14 +31,14 @@ Production runs on an Ubuntu 24.04 VPS with 12 vCPU, 48 GB RAM, and 400 GB SSD. 
 
 - Primary origin: `https://karixmc.pl`
 - Official Discord: `https://discord.gg/6sWTyFEXxR`
-- Initial administrator/support contact: kept privately
+- Initial administrator/support contact: `OPERATOR_EMAIL` in the private `.env.deploy` file
 - Operator display name: `KarixMC` (independent project; no company is being claimed)
-- Production host: kept privately (`/opt/karixmc`, Docker deployment)
+- Production host: `DEPLOY_SSH_TARGET` in the private `.env.deploy` file (`/opt/karixmc`, Docker deployment)
 - Data recovery: the previous VPS was unreachable, so the newest intact local SQLite snapshot was imported transactionally into PostgreSQL and verified by table counts. Treat the encrypted off-server backup as the recovery baseline.
 
-## Information still required
+## Information required for launch
 
-Do not send production passwords or private keys in chat or commit them to Git.
+Do not send production passwords or private keys in chat or commit them to Git. This is the checklist for any launch. Which items are finished is tracked privately.
 
 1. A Resend account, verified sending domain, and SMTP API key for signup verification and password recovery. The normal Proton mailbox remains the recipient/contact identity, not the transactional sender.
 2. A human legal review of the privacy, terms, manual-order, and refund wording for the countries served. Add a postal operator address only if counsel confirms it is required and accurate.
@@ -49,8 +49,8 @@ Do not send production passwords or private keys in chat or commit them to Git.
 
 ### Beta bank-transfer catalogue
 
-- Beneficiary: `[removed]`
-- IBAN: `[removed]`
+- Beneficiary: `MANUAL_PAYMENT_BENEFICIARY`
+- IBAN: `MANUAL_PAYMENT_IBAN`
 - Currency: EUR
 - Customer description: `<KarixMC username or account email> <package code shown on the website>`
 - Example: `Karixai GOLD`
@@ -138,7 +138,7 @@ EMAIL_FROM="KarixMC <no-reply@karixmc.pl>"
 
 ```bash
 docker compose --env-file .env.production -f docker-compose.production.yml run --rm migrate npm run email:check
-docker compose --env-file .env.production -f docker-compose.production.yml run --rm migrate npm run email:check -- operator@example.com
+docker compose --env-file .env.production -f docker-compose.production.yml run --rm migrate npm run email:check -- "${OPERATOR_EMAIL:?set it to the operator mailbox}"
 ```
 
 The first command does not send mail. The second sends one explicit test message. Confirm that it arrives (including checking spam), then test signup verification and password recovery through the website. Resend's SMTP host, ports, and authentication format are documented in the [SMTP guide](https://resend.com/docs/send-with-smtp).

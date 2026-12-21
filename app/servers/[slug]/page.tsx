@@ -23,6 +23,7 @@ import { prisma } from "@/lib/prisma";
 import { activePremiumPlan } from "@/lib/premium";
 import { serverJoinAddress } from "@/lib/server-address";
 import { safeMediaPath } from "@/lib/server-profile";
+import { SAMPLE_SITE } from "@/lib/sample-site";
 import { bridgeStateAt } from "@/lib/server-liveness";
 import { getServerPresence } from "@/lib/server-presence-query";
 import { ServerPresenceStats } from "@/components/ServerPresenceStats";
@@ -82,6 +83,7 @@ export default async function ServerProfilePage({ params }: { params: Promise<{ 
   ]);
 
   const bridgeState = bridgeStateAt(server);
+  const officialShowcase = server.isOfficialShowcase && !SAMPLE_SITE;
   const joinAddress = serverJoinAddress(server.host, server.port);
   const premiumPlan = activePremiumPlan(server.premiumPlan, server.premiumUntil);
   const gallery = server.galleryImages.split(",").map((image) => safeMediaPath(image)).filter(Boolean).slice(0, 5);
@@ -90,7 +92,7 @@ export default async function ServerProfilePage({ params }: { params: Promise<{ 
 
   return (
     <main className="server-profile-page">
-      <ServerProfileLiveSync />
+      {SAMPLE_SITE ? null : <ServerProfileLiveSync />}
       <section className="server-profile-hero" style={{ "--profile-image": `url(${safeMediaPath(server.bannerImage) || "/voxel-network.png"})` } as React.CSSProperties}>
         <div className="container server-profile-hero-inner">
           <div className="profile-breadcrumbs"><Link href="/">Servers</Link><span>/</span><span>{server.name}</span></div>
@@ -98,8 +100,8 @@ export default async function ServerProfilePage({ params }: { params: Promise<{ 
             <div>
               <div className="inline-actions">
                 <span className={`status-pill trust-${server.trustStatus.toLowerCase()}`}><ShieldCheck size={13} /> {server.trustStatus}</span>
-                <span className={`status-pill bridge-${bridgeState}`}><RadioTower size={13} /> Bridge {bridgeState}</span>
-                {server.isOfficialShowcase ? <span className="status-pill official-showcase-pill"><ShieldCheck size={13} /> Official live demo</span> : null}
+                <span className={`status-pill ${SAMPLE_SITE ? "official-showcase-pill" : `bridge-${bridgeState}`}`}><RadioTower size={13} /> {SAMPLE_SITE ? "Sample world" : `Bridge ${bridgeState}`}</span>
+                {officialShowcase ? <span className="status-pill official-showcase-pill"><ShieldCheck size={13} /> Official live demo</span> : null}
                 {premiumPlan !== "NONE" ? <span className={`status-pill trust-${premiumPlan.toLowerCase()}`}><Zap size={13} /> {premiumPlan} / {daysLeft(server.premiumUntil)}</span> : null}
               </div>
               <h1>{server.name}</h1>
@@ -124,7 +126,7 @@ export default async function ServerProfilePage({ params }: { params: Promise<{ 
 
       <div className="container profile-content-grid">
         <div className="profile-main-column">
-          {server.isOfficialShowcase ? (
+          {officialShowcase ? (
             <aside className="official-showcase-disclosure" aria-label="Official showcase disclosure">
               <ShieldCheck size={22} />
               <div>
@@ -195,9 +197,9 @@ export default async function ServerProfilePage({ params }: { params: Promise<{ 
         <aside className="profile-side-column">
           <section className="panel owner-profile-card">
             <div className="profile-avatar small" style={safeMediaPath(server.owner.avatarUrl) ? { backgroundImage: `url(${safeMediaPath(server.owner.avatarUrl)})` } : undefined}>{!safeMediaPath(server.owner.avatarUrl) ? ownerInitials : null}</div>
-            <p className="eyebrow">{server.isOfficialShowcase ? "Platform operator" : "Server creator"}</p>
+            <p className="eyebrow">{officialShowcase ? "Platform operator" : "Server creator"}</p>
             <h3>{server.owner.username}</h3>
-            <p>{server.isOfficialShowcase ? "KarixMC team account responsible for this official test world." : server.owner.bio || "KarixMC community creator."}</p>
+            <p>{officialShowcase ? "KarixMC team account responsible for this official test world." : server.owner.bio || "KarixMC community creator."}</p>
             <span>Member since {shortDate(server.owner.createdAt)}</span>
             <Link className="ghost-button" href={`/members/${server.owner.id}`}><ExternalLink size={15} /> View member profile</Link>
           </section>

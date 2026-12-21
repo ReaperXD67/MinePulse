@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { SAMPLE_SITE } from "@/lib/sample-site";
 import { UserRole, type User } from "@/lib/generated/prisma/client";
 import { accountBanIsActive } from "@/lib/account-ban";
 
@@ -124,7 +125,8 @@ export async function createSession(userId: string, request: Request) {
     data: {
       userId,
       tokenHash: sessionTokenHash(token),
-      userAgent: request.headers.get("user-agent")?.slice(0, 500) || null,
+      // Visitors share one account on the sample site, so do not show them each other's browsers.
+      userAgent: SAMPLE_SITE ? null : request.headers.get("user-agent")?.slice(0, 500) || null,
       ipHash: authRequestFingerprint(request),
       createdAt: now,
       lastSeenAt: now,

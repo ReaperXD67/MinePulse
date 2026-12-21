@@ -9,6 +9,7 @@ import { DailyRewardPanel } from "@/components/DailyRewardPanel";
 import { SecurityPanel } from "@/components/SecurityPanel";
 import { currentAuthContext, listActiveSessions } from "@/lib/auth";
 import { minutesLabel, money, points, shortDate } from "@/lib/format";
+import { bankDetails } from "@/lib/manual-orders";
 import { ownerServerInclude, serializeOwnerServers } from "@/lib/owner-server-view";
 import { prisma } from "@/lib/prisma";
 import { serverJoinAddress } from "@/lib/server-address";
@@ -308,6 +309,7 @@ export default async function AccountPage() {
 
       <OwnerConsole
         accountIdentifier={user.username}
+        bank={bankDetails()}
         appBaseUrl={process.env.APP_BASE_URL || process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}
         campaignPackages={pointPackages}
         discordUrl={process.env.NEXT_PUBLIC_DISCORD_URL || "/plugin#support"}

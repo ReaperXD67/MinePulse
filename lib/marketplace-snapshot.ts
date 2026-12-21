@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { activePremiumPlan } from "@/lib/premium";
 import { readSharedJson, writeSharedJson } from "@/lib/redis";
 import { safeMediaPath } from "@/lib/server-profile";
+import { SAMPLE_SITE } from "@/lib/sample-site";
 import { bridgeStateAt } from "@/lib/server-liveness";
 import { getServerPresence } from "@/lib/server-presence-query";
 
@@ -94,7 +95,7 @@ async function createMarketplaceSnapshot() {
           tags: server.tags.split(",").map((tag) => tag.trim()).filter(Boolean),
           description: server.description,
           bannerImage: safeMediaPath(server.bannerImage) || "/voxel-network.png",
-          isOfficialShowcase: server.isOfficialShowcase,
+          isOfficialShowcase: server.isOfficialShowcase && !SAMPLE_SITE,
           pointPool: server.pointPool,
           rewardRatePerSecond: server.rewardRatePerSecond,
           maxPaidPlayers: server.maxPaidPlayers,
@@ -112,7 +113,7 @@ async function createMarketplaceSnapshot() {
           items: server.items
         };
       })
-      .filter((server) => server.bridgeState === "online"),
+      .filter((server) => SAMPLE_SITE || server.bridgeState === "online"),
     platform: {
       usersCount,
       pointPool: pools._sum.pointPool ?? 0,

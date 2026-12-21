@@ -8,14 +8,14 @@ This preference covers the requested changes and relevant tested fixes. It does 
 
 ## Existing deployment setup
 
-Use [the production runbook](PRODUCTION_RUNBOOK.md#beta-rolling-app-updates) for the established rolling app-update procedure. The connection details below were verified during the payment-details release; check the current live state before changing it.
+Use [the production runbook](PRODUCTION_RUNBOOK.md#beta-rolling-app-updates) for the established rolling app-update procedure. This repository is public, so the server address, SSH login and SSH key location are not written here. Read them from `.env.deploy` in the project folder on the operator's workstation. Git ignores that file: never copy its values into tracked files, commits, pull requests or release notes. Check the current live state before changing anything.
 
 | Item | Existing location |
 | --- | --- |
 | Public website | `https://karixmc.pl` |
 | Git remote | `https://github.com/ReaperXD67/MinePulse.git`, branch `main` |
-| VPS SSH target | kept privately |
-| Workstation SSH identity | kept privately |
+| VPS SSH target | `DEPLOY_SSH_TARGET` in the private `.env.deploy` |
+| Workstation SSH identity | `DEPLOY_SSH_KEY` in the private `.env.deploy` |
 | Server checkout | `/opt/karixmc`, owned by `karixmc` |
 | Private server configuration | `/opt/karixmc/.env.production` |
 | Compose definition | `/opt/karixmc/docker-compose.production.yml` |
@@ -41,6 +41,6 @@ There is no configured push-triggered CI deployment. "Automatically deploy" mean
 
 ## Launch readiness and discovery
 
-`npm run production:validate` and `deploy/scripts/deploy.sh` cover the full launch workflow. The existing beta has a separate verified app-only rolling procedure. Unfinished launch setup does not require reconfiguring an unchanged beta environment for an ordinary app update. Never change flags, invent credentials, or weaken safeguards to make a validation pass.
+`npm run production:validate` and `deploy/scripts/deploy.sh` cover the full launch workflow. The existing beta has a separate verified app-only rolling procedure. Launch items that are tracked privately do not require reconfiguring an unchanged beta environment for an ordinary app update. Never change flags, invent credentials, or weaken safeguards to make a validation pass.
 
-If the connection or setup changes, inspect the existing private server configuration, running container metadata, tracked deployment documents, and retained release records first. Ask the user only for genuinely unavailable information or additional authority, rather than asking them to rediscover an existing setup. Keep these instructions and the runbook current when the deployment workflow changes.
+If the connection or setup changes, inspect the existing private server configuration, running container metadata, tracked deployment documents, and retained release records first. Ask the user only for genuinely unavailable information or additional authority, rather than asking them to rediscover an existing setup. Keep these instructions and the runbook current when the deployment workflow changes. Record connection changes in `.env.deploy`, not in tracked files.
